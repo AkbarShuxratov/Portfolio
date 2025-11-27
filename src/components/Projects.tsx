@@ -2,11 +2,11 @@
 
 import { motion } from "framer-motion";
 import { useInView } from "framer-motion";
-import { useRef, useState } from "react";
+import { useRef } from "react";
 import { Button } from "@/components/ui/button";
-import { ExternalLink, Info } from "lucide-react";
+import { ExternalLink, Github } from "lucide-react";
 
-// 🔹 Project data with images + details + demo links
+// 🔹 Project data with GitHub + demo links
 const projects = [
   {
     title: "Loofah Website",
@@ -15,8 +15,7 @@ const projects = [
     tech: ["HTML", "CSS", "JavaScript"],
     gradient: "from-primary/20 to-accent/20",
     image: "/images/loofah.png", // put inside public/images
-    details:
-      "This project includes multiple pages with responsive design, comparisons of loofah types, and a clean UI. It was built to demonstrate structured content presentation and accessibility.",
+    github: "https://github.com/yourusername/loofah-website", // 🔹 GitHub link
     demo: "https://loofah-demo.vercel.app", // replace with your demo link
   },
   {
@@ -26,59 +25,14 @@ const projects = [
     tech: ["HTML", "CSS", "JavaScript"],
     gradient: "from-accent/20 to-primary/20",
     image: "/images/greenhouse.png",
-    details:
-      "This prototype integrates sensors and UI mockups to optimize water usage and stability. It highlights sustainability and smart automation concepts.",
+    github: "https://github.com/yourusername/smart-greenhouse", // 🔹 GitHub link
     demo: "https://greenhouse-demo.vercel.app", // replace with your demo link
   },
 ];
 
-// 🔹 Modal component
-const ProjectModal = ({
-  project,
-  onClose,
-}: {
-  project: (typeof projects)[0] | null;
-  onClose: () => void;
-}) => {
-  if (!project) return null;
-
-  return (
-    <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50">
-      <div className="bg-white rounded-xl p-6 max-w-lg w-full shadow-lg relative">
-        <h3 className="text-2xl font-bold mb-4">{project.title}</h3>
-        <Image
-          src={project.image}
-          alt={project.title}
-          width={600}
-          height={400}
-          className="rounded-lg mb-4"
-        />
-        <p className="text-muted-foreground mb-4">{project.details}</p>
-        <div className="flex justify-between gap-3">
-          <Button variant="outline" onClick={onClose}>
-            Close
-          </Button>
-          {project.demo && (
-            <Button
-              className="bg-primary hover:bg-primary/90"
-              onClick={() => window.open(project.demo, "_blank")}
-            >
-              <ExternalLink className="w-4 h-4 mr-2" /> Live Demo
-            </Button>
-          )}
-        </div>
-      </div>
-    </div>
-  );
-};
-
-// 🔹 Main Projects section
 const Projects = () => {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
-  const [selectedProject, setSelectedProject] = useState<
-    (typeof projects)[0] | null
-  >(null);
 
   return (
     <section id="projects" className="py-20 px-6 bg-muted/30" ref={ref}>
@@ -132,9 +86,9 @@ const Projects = () => {
                       variant="outline"
                       size="sm"
                       className="flex-1"
-                      onClick={() => setSelectedProject(project)}
+                      onClick={() => window.open(project.github, "_blank")}
                     >
-                      <Info className="w-4 h-4 mr-2" /> View Details
+                      <Github className="w-4 h-4 mr-2" /> GitHub Code
                     </Button>
                     <Button
                       size="sm"
@@ -149,12 +103,6 @@ const Projects = () => {
             </motion.div>
           ))}
         </div>
-
-        {/* Modal */}
-        <ProjectModal
-          project={selectedProject}
-          onClose={() => setSelectedProject(null)}
-        />
       </div>
     </section>
   );
